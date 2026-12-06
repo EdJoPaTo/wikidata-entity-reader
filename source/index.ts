@@ -112,7 +112,7 @@ export class WikibaseEntityReader {
 	 *
 	 * @param truthy Prefer truthy claims, the ones with the best rank (first preferred, then normal).
 	 */
-	claim(claim: PropertyId, truthy = true): readonly Claim[] {
+	claim(claim: PropertyId, truthy = true): ReadonlyArray<Readonly<Claim>> {
 		if (!("claims" in this.entity)) {
 			return [];
 		}
