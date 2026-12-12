@@ -39,6 +39,11 @@ await test("label not existing", () => {
 	strictEqual(reader.label("undefined language"), "Q5");
 });
 
+await test("label of mul default language", () => {
+	const reader = new WikibaseEntityReader(entityCat);
+	strictEqual(reader.label("undefined language"), "Felis catus");
+});
+
 await test("label with country lang falls back base lang", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
 	strictEqual(reader.label("de-somewhere"), "Mensch");
@@ -105,9 +110,9 @@ await test("aliases with lang by constructor", () => {
 	deepStrictEqual(reader.aliases(), ["Person", "Personen", "Menschen"]);
 });
 
-await test("aliases not existing", () => {
+await test("aliases of mul default language", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
-	deepStrictEqual(reader.aliases("undefined language"), []);
+	deepStrictEqual(reader.aliases("undefined language"), ["Homo sapiens", "Homo sapiens sapiens"]);
 });
 
 await test("aliases from item without aliases", () => {

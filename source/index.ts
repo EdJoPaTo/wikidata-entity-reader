@@ -40,6 +40,7 @@ export class WikibaseEntityReader {
 		return (
 			this.entity.labels[languageCode]?.value ??
 			this.entity.labels[baseLanguageCode(languageCode)]?.value ??
+			this.entity.labels["mul"]?.value ??
 			this.entity.id
 		);
 	}
@@ -62,10 +63,11 @@ export class WikibaseEntityReader {
 		}
 
 		return (
-			this.entity.aliases[languageCode]?.map((o) => o.value) ??
-			this.entity.aliases[baseLanguageCode(languageCode)]?.map((o) => o.value) ??
+			this.entity.aliases[languageCode] ??
+			this.entity.aliases[baseLanguageCode(languageCode)] ??
+			this.entity.aliases["mul"] ??
 			[]
-		);
+		).map((o) => o.value);
 	}
 
 	/** Returns the url of the entity a user would like to use */
