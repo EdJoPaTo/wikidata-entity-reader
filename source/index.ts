@@ -39,7 +39,7 @@ export class WikibaseEntityReader {
 
 		return (
 			this.entity.labels[languageCode]?.value ??
-			this.entity.labels[this.#baseLanguageCode(languageCode)]?.value ??
+			this.entity.labels[baseLanguageCode(languageCode)]?.value ??
 			this.entity.id
 		);
 	}
@@ -52,7 +52,7 @@ export class WikibaseEntityReader {
 
 		return (
 			this.entity.descriptions[languageCode]?.value ??
-			this.entity.descriptions[this.#baseLanguageCode(languageCode)]?.value
+			this.entity.descriptions[baseLanguageCode(languageCode)]?.value
 		);
 	}
 
@@ -63,7 +63,7 @@ export class WikibaseEntityReader {
 
 		return (
 			this.entity.aliases[languageCode]?.map((o) => o.value) ??
-			this.entity.aliases[this.#baseLanguageCode(languageCode)]?.map((o) => o.value) ??
+			this.entity.aliases[baseLanguageCode(languageCode)]?.map((o) => o.value) ??
 			[]
 		);
 	}
@@ -148,14 +148,14 @@ export class WikibaseEntityReader {
 	unicodeChars(truthy = true): readonly string[] {
 		return this.claimStringDataValues("P487", truthy);
 	}
-
-	#baseLanguageCode(languageCode: string) {
-		// oxlint-disable-next-line typescript/no-non-null-assertion
-		return languageCode.split("-")[0]!;
-	}
 }
 
 function typedKeys<K extends keyof any>(record: Readonly<Partial<Record<K, unknown>>>): K[] {
 	// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 	return Object.keys(record) as K[];
+}
+
+function baseLanguageCode(languageCode: string): string {
+	// oxlint-disable-next-line typescript/no-non-null-assertion
+	return languageCode.split("-")[0]!;
 }
