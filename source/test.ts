@@ -53,7 +53,7 @@ await test("description with default lang en", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
 	strictEqual(
 		reader.description(),
-		"common name of Homo sapiens, unique extant species of the genus Homo, from embryo to adult",
+		"any single member of Homo sapiens, unique extant species of the genus Homo",
 	);
 });
 
@@ -86,37 +86,23 @@ await test("aliases with default lang en", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
 	deepStrictEqual(reader.aliases(), [
 		"human being",
-		"humankind",
 		"people",
-		"mankind",
-		"peoplekind",
-		"humans",
-		"man",
-		"men",
+		"nonfictional human",
+		"non-fictional human",
+		"individual Homo sapiens",
+		"modern human",
 		"person",
 	]);
 });
 
 await test("aliases with lang by argument", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
-	deepStrictEqual(reader.aliases("de"), [
-		"Homo sapiens",
-		"Person",
-		"Homo sapiens sapiens",
-		"Personen",
-		"Menschen",
-	]);
+	deepStrictEqual(reader.aliases("de"), ["Person", "Personen", "Menschen"]);
 });
 
 await test("aliases with lang by constructor", () => {
 	const reader = new WikibaseEntityReader(entityHuman, "de");
-	deepStrictEqual(reader.aliases(), [
-		"Homo sapiens",
-		"Person",
-		"Homo sapiens sapiens",
-		"Personen",
-		"Menschen",
-	]);
+	deepStrictEqual(reader.aliases(), ["Person", "Personen", "Menschen"]);
 });
 
 await test("aliases not existing", () => {
@@ -136,7 +122,10 @@ await test("url", () => {
 
 await test("allSitelinks", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
-	deepStrictEqual(reader.allSitelinks(), [
+	// oxlint-disable-next-line no-array-sort -- its fine here and toSorted requires a newer es target
+	deepStrictEqual(reader.allSitelinks().sort(), [
+		"abstractwiki",
+		"abwiki",
 		"acewiki",
 		"afwiki",
 		"alswiki",
@@ -161,34 +150,42 @@ await test("allSitelinks", () => {
 		"barwiki",
 		"bat_smgwiki",
 		"bawiki",
+		"bbcwiki",
 		"bclwiki",
+		"bdrwiki",
 		"be_x_oldwiki",
 		"bewiki",
 		"bewikisource",
+		"bewwiki",
 		"bgwiki",
 		"bhwiki",
 		"bjnwiki",
 		"bnwiki",
+		"bnwikiquote",
 		"bowiki",
 		"brwiki",
 		"bswiki",
 		"bswikiquote",
+		"btmwiki",
+		"bugwiki",
 		"bxrwiki",
 		"cawiki",
 		"cdowiki",
 		"cebwiki",
 		"cewiki",
 		"ckbwiki",
+		"commonswiki",
 		"cowiki",
 		"cswiki",
 		"cswikiquote",
+		"cuwiki",
 		"cvwiki",
 		"cywiki",
 		"dagwiki",
 		"dawiki",
 		"dewiki",
-		"dewikinews",
 		"dewikiquote",
+		"dewikisource",
 		"diqwiki",
 		"dtywiki",
 		"elwiki",
@@ -199,7 +196,6 @@ await test("allSitelinks", () => {
 		"eowikinews",
 		"eowikiquote",
 		"eswiki",
-		"eswikinews",
 		"eswikiquote",
 		"etwiki",
 		"etwikiquote",
@@ -229,6 +225,7 @@ await test("allSitelinks", () => {
 		"hewikiquote",
 		"hifwiki",
 		"hiwiki",
+		"hiwikiquote",
 		"hrwiki",
 		"hrwikiquote",
 		"htwiki",
@@ -236,13 +233,15 @@ await test("allSitelinks", () => {
 		"huwikiquote",
 		"hywiki",
 		"hywikiquote",
+		"iawiki",
+		"ibawiki",
 		"idwiki",
 		"igwiki",
 		"ilowiki",
 		"inhwiki",
 		"iowiki",
 		"iswiki",
-		"itwikinews",
+		"itwiki",
 		"itwikiquote",
 		"iuwiki",
 		"jamwiki",
@@ -251,10 +250,14 @@ await test("allSitelinks", () => {
 		"jvwiki",
 		"kaawiki",
 		"kabwiki",
+		"kajwiki",
 		"kawiki",
+		"kcgwiki",
+		"kgewiki",
 		"kgwiki",
 		"kkwiki",
 		"kmwiki",
+		"kncwiki",
 		"knwiki",
 		"koiwiki",
 		"kowiki",
@@ -274,12 +277,15 @@ await test("allSitelinks", () => {
 		"lijwiki",
 		"liwiki",
 		"lldwiki",
+		"lmowiki",
 		"lnwiki",
 		"lowiki",
 		"ltgwiki",
 		"ltwiki",
 		"ltwikiquote",
 		"lvwiki",
+		"madwiki",
+		"magwiki",
 		"maiwiki",
 		"map_bmswiki",
 		"mdfwiki",
@@ -299,6 +305,7 @@ await test("allSitelinks", () => {
 		"mznwiki",
 		"nahwiki",
 		"nds_nlwiki",
+		"ndswiki",
 		"newiki",
 		"newwiki",
 		"nlwiki",
@@ -307,12 +314,12 @@ await test("allSitelinks", () => {
 		"nnwikiquote",
 		"nowiki",
 		"ocwiki",
+		"omwiki",
 		"orwiki",
 		"oswiki",
 		"pamwiki",
 		"papwiki",
 		"pawiki",
-		"pihwiki",
 		"piwiki",
 		"plwiki",
 		"plwikiquote",
@@ -320,8 +327,8 @@ await test("allSitelinks", () => {
 		"pnbwiki",
 		"pswiki",
 		"ptwiki",
-		"ptwikinews",
 		"quwiki",
+		"rkiwiki",
 		"rmwiki",
 		"rmywiki",
 		"roa_rupwiki",
@@ -346,6 +353,7 @@ await test("allSitelinks", () => {
 		"slwikiquote",
 		"snwiki",
 		"sowiki",
+		"specieswiki",
 		"sqwiki",
 		"srwiki",
 		"srwikiquote",
@@ -360,8 +368,11 @@ await test("allSitelinks", () => {
 		"tewiki",
 		"tgwiki",
 		"thwiki",
+		"thwikiquote",
 		"tkwiki",
 		"tlwiki",
+		"tlywiki",
+		"tokwiki",
 		"trwiki",
 		"trwikiquote",
 		"tswiki",
@@ -373,6 +384,7 @@ await test("allSitelinks", () => {
 		"ukwikiquote",
 		"urwiki",
 		"uzwiki",
+		"uzwikiquote",
 		"vepwiki",
 		"viwiki",
 		"viwikiquote",
@@ -389,6 +401,7 @@ await test("allSitelinks", () => {
 		"zh_min_nanwiki",
 		"zh_yuewiki",
 		"zhwiki",
+		"zhwikinews",
 		"zhwikiquote",
 		"zuwiki",
 	]);
@@ -401,17 +414,23 @@ await test("allSitelinks on entity without sitelinks", () => {
 
 await test("allSitelinksinLang with default lang en", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
-	deepStrictEqual(reader.allSitelinksInLang(), ["enwiki", "enwikiquote"]);
+	deepStrictEqual(reader.allSitelinksInLang(), [
+		"enwikiquote",
+		"enwiki",
+		"commonswiki",
+		"specieswiki",
+		"abstractwiki",
+	]);
 });
 
 await test("allSitelinksinLang with lang by argument", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
-	deepStrictEqual(reader.allSitelinksInLang("ru"), ["ruwiki", "ruwikinews", "ruwikiquote"]);
+	deepStrictEqual(reader.allSitelinksInLang("ru"), ["ruwiki", "ruwikiquote", "ruwikinews"]);
 });
 
 await test("allSitelinksinLang with lang by constructor", () => {
 	const reader = new WikibaseEntityReader(entityHuman, "ru");
-	deepStrictEqual(reader.allSitelinksInLang(), ["ruwiki", "ruwikinews", "ruwikiquote"]);
+	deepStrictEqual(reader.allSitelinksInLang(), ["ruwiki", "ruwikiquote", "ruwikinews"]);
 });
 
 await test("sitelinkUrl", () => {
@@ -439,12 +458,10 @@ await test("allClaims", () => {
 		"P1424",
 		"P1245",
 		"P910",
-		"P646",
 		"P1343",
 		"P1963",
 		"P227",
 		"P1417",
-		"P2959",
 		"P3222",
 		"P3417",
 		"P949",
@@ -453,9 +470,7 @@ await test("allClaims", () => {
 		"P2579",
 		"P1051",
 		"P2283",
-		"P460",
 		"P1225",
-		"P2888",
 		"P2581",
 		"P4733",
 		"P4613",
@@ -469,9 +484,7 @@ await test("allClaims", () => {
 		"P3241",
 		"P5247",
 		"P5555",
-		"P6385",
 		"P6573",
-		"P31",
 		"P6900",
 		"P1296",
 		"P7033",
@@ -483,9 +496,7 @@ await test("allClaims", () => {
 		"P7314",
 		"P3916",
 		"P8408",
-		"P1542",
 		"P443",
-		"P18",
 		"P1256",
 		"P3553",
 		"P6839",
@@ -504,9 +515,7 @@ await test("allClaims", () => {
 		"P129",
 		"P1036",
 		"P4212",
-		"P6512",
 		"P1344",
-		"P842",
 		"P9084",
 		"P10283",
 		"P8419",
@@ -526,6 +535,40 @@ await test("allClaims", () => {
 		"P8189",
 		"P9495",
 		"P10376",
+		"P461",
+		"P11955",
+		"P3911",
+		"P2347",
+		"P6058",
+		"P12385",
+		"P18",
+		"P31",
+		"P1269",
+		"P646",
+		"P12596",
+		"P1034",
+		"P7775",
+		"P12800",
+		"P989",
+		"P11493",
+		"P9272",
+		"P13176",
+		"P13591",
+		"P181",
+		"P6385",
+		"P11924",
+		"P12861",
+		"P13750",
+		"P13772",
+		"P9322",
+		"P14541",
+		"P14470",
+		"P6771",
+		"P7284",
+		"P2263",
+		"P9162",
+		"P14924",
+		"P8979",
 	]);
 });
 
@@ -536,9 +579,7 @@ await test("allClaims on entity without claims", () => {
 
 await test("claimStringDataValues", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
-	deepStrictEqual(reader.claimStringDataValues("P18"), [
-		"Anterior view of human female and male, with labels.svg",
-	]);
+	deepStrictEqual(reader.claimStringDataValues("P18"), ["Akha cropped hires.JPG"]);
 });
 
 await test("claim not existing", () => {
@@ -556,14 +597,14 @@ await test("claim from item without claims", () => {
 await test("images", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
 	deepStrictEqual(reader.imageUrls(), [
-		"https://commons.wikimedia.org/wiki/Special:FilePath/Anterior%20view%20of%20human%20female%20and%20male,%20with%20labels.svg",
+		"https://commons.wikimedia.org/wiki/Special:FilePath/Akha%20cropped%20hires.JPG",
 	]);
 });
 
 await test("images with width", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
 	deepStrictEqual(reader.imageUrls(42), [
-		"https://commons.wikimedia.org/wiki/Special:FilePath/Anterior%20view%20of%20human%20female%20and%20male,%20with%20labels.svg?width=42",
+		"https://commons.wikimedia.org/wiki/Special:FilePath/Akha%20cropped%20hires.JPG?width=42",
 	]);
 });
 
