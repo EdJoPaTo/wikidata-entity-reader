@@ -83,8 +83,8 @@ export class WikibaseEntityReader {
 		return typedKeys(this.entity.sitelinks ?? {});
 	}
 
-	allSitelinksInLang(lang = this.defaultLanguageCode): Site[] {
-		return this.allSitelinks().filter((o) => getSitelinkData(o).lang === lang);
+	allSitelinksInLang(languageCode = this.defaultLanguageCode): Site[] {
+		return this.allSitelinks().filter((o) => getSitelinkData(o).lang === languageCode);
 	}
 
 	sitelinkUrl(site: Site): string | undefined {
