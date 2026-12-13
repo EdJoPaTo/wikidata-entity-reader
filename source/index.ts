@@ -70,7 +70,12 @@ export class WikibaseEntityReader {
 		).map((o) => o.value);
 	}
 
-	/** Returns the url of the entity a user would like to use */
+	/**
+	 * Returns the url of the entity a user would like to use
+	 *
+	 * @deprecated Specific to wikidata while other things are generic to Wikibase.
+	 * Use `getSitelinkUrl({ site: 'wikidata', title: id })`
+	 */
 	url(): string {
 		return `https://www.wikidata.org/wiki/${this.entity.id}`;
 	}

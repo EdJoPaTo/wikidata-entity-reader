@@ -122,6 +122,7 @@ await test("aliases from item without aliases", () => {
 
 await test("url", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
+	// oxlint-disable-next-line no-deprecated
 	strictEqual(reader.url(), "https://www.wikidata.org/wiki/Q5");
 });
 
