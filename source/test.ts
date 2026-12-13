@@ -16,7 +16,7 @@ const minimalEntity = {
 
 await test("qNumber", () => {
 	const reader = new WikibaseEntityReader(entityHuman);
-	strictEqual(reader.qNumber(), "Q5");
+	strictEqual(reader.id(), "Q5");
 });
 
 await test("label with default lang en", () => {

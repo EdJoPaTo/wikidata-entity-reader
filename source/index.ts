@@ -27,6 +27,15 @@ export class WikibaseEntityReader {
 	}
 
 	/** Returns the id / Q-Number of the entity */
+	id(): EntityId {
+		return this.entity.id;
+	}
+
+	/**
+	 * Returns the id / Q-Number of the entity
+	 *
+	 * @deprecated Use id() instead.
+	 */
 	qNumber(): EntityId {
 		return this.entity.id;
 	}
